@@ -52,6 +52,7 @@ public partial class Form1 : Form
         RegisterTab("ACL", new AclTab());
         RegisterTab("Kerberoasting", new KerberoastTab());
         RegisterTab("AS-REP Roasting", new AsRepRoastTab());
+        RegisterTab("Spray/Enum", new SprayTab());
         RegisterTab("Rubeus", new RubeusTab());
         RegisterTab("SharpHound", new SharpHoundTab());
         RegisterTab("Certify", new CertifyTab());
@@ -238,7 +239,7 @@ public partial class Form1 : Form
     // Short "what you do here / what you're looking for" hint per kill-chain phase.
     private static string PhaseHint(AttackPhase phase) => phase switch
     {
-        AttackPhase.NoCredEnumeration => "Map the domain before you have credentials.",
+        AttackPhase.NoCredEnumeration => "Enumerate valid usernames and spray passwords to get a first credential - no login needed.",
         AttackPhase.External => "Before AD, on your Kali box: recon, initial access, pivot into the internal net, username enum. These run outside the tool; it resumes once you have a user list or a credential.",
         AttackPhase.NoCredAttacks => "Grab AS-REP hashes for accounts without Kerberos pre-auth (DONT_REQ_PREAUTH) - no login needed, crack them offline.",
         AttackPhase.Enumeration => "The core step: map users, groups, ACLs and sessions. Look for weak accounts, excessive rights and paths toward Domain Admin.",
