@@ -47,6 +47,7 @@ public partial class Form1 : Form
         MinimumSize = new Size(820, 520);
 
         // Register the operation tabs (grouped/sorted in the navigator by their Strang/Phase).
+        RegisterTab("Pre-AD", new ExternalTab());
         RegisterTab("PowerView", new PowerViewTab());
         RegisterTab("ACL", new AclTab());
         RegisterTab("Kerberoasting", new KerberoastTab());
@@ -159,7 +160,7 @@ public partial class Form1 : Form
         _navigator.BeginUpdate();
         _navigator.Nodes.Clear();
 
-        AttackStrang[] order = { AttackStrang.NoCredentials, AttackStrang.Credentialed, AttackStrang.Cleanup };
+        AttackStrang[] order = { AttackStrang.External, AttackStrang.NoCredentials, AttackStrang.Credentialed, AttackStrang.Cleanup };
         foreach (AttackStrang strang in order)
         {
             TreeNode strangNode = new TreeNode(StrangLabel(strang));
@@ -186,6 +187,7 @@ public partial class Form1 : Form
 
     private static string StrangLabel(AttackStrang strang) => strang switch
     {
+        AttackStrang.External => "External (pre-AD)",
         AttackStrang.NoCredentials => "No credentials",
         AttackStrang.Credentialed => "Credentialed",
         AttackStrang.Cleanup => "Cleanup",
@@ -237,6 +239,7 @@ public partial class Form1 : Form
     private static string PhaseHint(AttackPhase phase) => phase switch
     {
         AttackPhase.NoCredEnumeration => "Map the domain before you have credentials.",
+        AttackPhase.External => "Before AD, on your Kali box: recon, initial access, pivot into the internal net, username enum. These run outside the tool; it resumes once you have a user list or a credential.",
         AttackPhase.NoCredAttacks => "Grab AS-REP hashes for accounts without Kerberos pre-auth (DONT_REQ_PREAUTH) - no login needed, crack them offline.",
         AttackPhase.Enumeration => "The core step: map users, groups, ACLs and sessions. Look for weak accounts, excessive rights and paths toward Domain Admin.",
         AttackPhase.Kerberos => "Request service tickets for SPNs and crack them offline; request or forge Kerberos tickets.",
